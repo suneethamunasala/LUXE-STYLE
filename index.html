@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE STYLE | Fashion Brand</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <h2>LUXE STYLE</h2>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#cart">Cart 🛒 (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p>NEW COLLECTION 2026</p>
+            <h1>Elevate Your Style</h1>
+            <p>Discover fashion that defines your personality.</p>
+            <a href="#collections" class="btn">Explore Collection</a>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section class="collections" id="collections">
+        <h2>Our Collections</h2>
+        <p>Discover your perfect style</p>
+
+        <div class="product-container">
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600" alt="Women's Fashion">
+                <h3>Women's Fashion</h3>
+                <p>Elegant outfits for every occasion.</p>
+                <h4>₹1,499</h4>
+                <button class="btn add-cart" data-index="0">Add to Cart</button>
+                <button class="btn view-details" onclick="showDetails(0)">View Details</button>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600" alt="Men's Fashion">
+                <h3>Men's Fashion</h3>
+                <p>Modern styles for a confident look.</p>
+                <h4>₹1,999</h4>
+                <button class="btn add-cart" data-index="1">Add to Cart</button>
+                <button class="btn view-details" onclick="showDetails(1)">View Details</button>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600" alt="Fashion Accessories">
+                <h3>Accessories</h3>
+                <p>Complete your look with elegance.</p>
+                <h4>₹799</h4>
+                <button class="btn add-cart" data-index="2">Add to Cart</button>
+                <button class="btn view-details" onclick="showDetails(2)">View Details</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Product Details Popup -->
+    <div id="product-details" class="product-details">
+        <div class="details-content">
+            <span class="close-btn" onclick="closeDetails()">&times;</span>
+            <img id="details-image" src="" alt="Product Image">
+            <h2 id="details-name"></h2>
+            <p id="details-description"></p>
+            <h3>₹<span id="details-price"></span></h3>
+            <button class="btn" id="details-add-cart">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Section -->
+    <section class="shopping-cart" id="cart">
+        <h2>My Shopping Cart 🛒</h2>
+
+        <div id="cart-items">
+            <p>Your cart is empty.</p>
+        </div>
+
+        <h3>Total Amount: ₹<span id="cart-total">0</span></h3>
+
+        <button class="btn checkout-btn" onclick="checkout()">
+            Proceed to Checkout
+        </button>
+
+        <p id="checkout-message"></p>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800" alt="Fashion Shopping">
+        </div>
+
+        <div class="about-content">
+            <h2>About LUXE STYLE</h2>
+            <p>
+                LUXE STYLE is a fashion destination created for people
+                who love elegance, confidence and modern trends.
+                Our goal is to make fashion simple, stylish and accessible.
+            </p>
+            <p>
+                Explore our collections and express your personality
+                through fashion.
+            </p>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="reviews" id="reviews">
+        <h2>What Our Customers Say</h2>
+        <p class="reviews-subtitle">Real style. Happy customers.</p>
+
+        <div class="review-container">
+
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Beautiful collection and amazing quality. I love the style!"</p>
+                <h3>Priya</h3>
+                <span>Sample Customer</span>
+            </div>
+
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"The designs are elegant and the shopping experience is smooth."</p>
+                <h3>Rahul</h3>
+                <span>Sample Customer</span>
+            </div>
+
+            <div class="review-card">
+                <div class="stars">★★★★☆</div>
+                <p>"Great fashion collection at reasonable prices. Loved it!"</p>
+                <h3>Ananya</h3>
+                <span>Sample Customer</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <p>We would love to hear from you!</p>
+
+        <div class="contact-container">
+
+            <form id="contactForm">
+                <input type="text" id="contact-name" placeholder="Your Name" required>
+
+                <input type="email" id="contact-email" placeholder="Your Email" required>
+
+                <textarea id="contact-message" placeholder="Your Message" required></textarea>
+
+                <button type="submit" class="btn">Send Message</button>
+
+                <p id="successMessage"></p>
+            </form>
+
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                <p>Email: luxestyle@example.com</p>
+                <p>Phone: +91 98765 43210</p>
+                <p>Location: Andhra Pradesh, India</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>LUXE STYLE</h2>
+        <p>Style is a way to express yourself.</p>
+        <p>&copy; 2026 LUXE STYLE. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+
+        // Product Details
+        const products = [
+            {
+                name: "Women's Fashion",
+                description: "Elegant outfits for every occasion.",
+                price: 1499,
+                image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600"
+            },
+            {
+                name: "Men's Fashion",
+                description: "Modern styles for a confident look.",
+                price: 1999,
+                image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600"
+            },
+            {
+                name: "Accessories",
+                description: "Complete your look with elegant accessories.",
+                price: 799,
+                image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600"
+            }
+        ];
+
+        let cart = [];
+
+        // Add Product to Cart
+        function addToCart(index) {
+
+            const existingProduct = cart.find(item => item.index === index);
+
+            if (existingProduct) {
+                existingProduct.quantity++;
+            } else {
+                cart.push({
+                    ...products[index],
+                    index: index,
+                    quantity: 1
+                });
+            }
+
+            document.getElementById("checkout-message").innerText = "";
+
+            updateCart();
+
+            alert("Product added to cart successfully!");
+        }
+
+        // Update Shopping Cart
+        function updateCart() {
+
+            const cartItems = document.getElementById("cart-items");
+
+            let total = 0;
+            let count = 0;
+
+            cartItems.innerHTML = "";
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = "<p>Your cart is empty.</p>";
+            }
+
+            cart.forEach((product, index) => {
+
+                total += product.price * product.quantity;
+                count += product.quantity;
+
+                const item = document.createElement("div");
+
+                item.className = "cart-item";
+
+                item.innerHTML = `
+                    <p>${product.name} - ₹${product.price.toLocaleString("en-IN")}</p>
+
+                    <button class="remove-cart" onclick="changeQuantity(${index}, -1)">−</button>
+
+                    <span>Quantity: ${product.quantity}</span>
+
+                    <button class="remove-cart" onclick="changeQuantity(${index}, 1)">+</button>
+
+                    <button class="remove-cart" onclick="removeFromCart(${index})">Remove</button>
+                `;
+
+                cartItems.appendChild(item);
+
+            });
+
+            document.getElementById("cart-total").innerText = total.toLocaleString("en-IN");
+
+            document.getElementById("cart-count").innerText = count;
+        }
+
+        // Change Product Quantity
+        function changeQuantity(index, change) {
+
+            cart[index].quantity += change;
+
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+
+            updateCart();
+        }
+
+        // Remove Product from Cart
+        function removeFromCart(index) {
+
+            cart.splice(index, 1);
+
+            updateCart();
+        }
+
+        // Show Product Details
+        function showDetails(index) {
+
+            const product = products[index];
+
+            document.getElementById("details-image").src = product.image;
+            document.getElementById("details-name").innerText = product.name;
+            document.getElementById("details-description").innerText = product.description;
+            document.getElementById("details-price").innerText = product.price.toLocaleString("en-IN");
+
+            document.getElementById("details-add-cart").onclick = function() {
+                addToCart(index);
+            };
+
+            document.getElementById("product-details").style.display = "flex";
+        }
+
+        // Close Product Details
+        function closeDetails() {
+
+            document.getElementById("product-details").style.display = "none";
+        }
+
+        // Checkout Demonstration
+        function checkout() {
+
+            if (cart.length === 0) {
+                alert("Your shopping cart is empty!");
+                return;
+            }
+
+            document.getElementById("checkout-message").innerText =
+                "Thank you for shopping with LUXE STYLE! Your order has been placed successfully.";
+
+            document.getElementById("checkout-message").style.color = "green";
+
+            cart = [];
+
+            updateCart();
+        }
+
+        // Contact Form
+        document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            document.getElementById("successMessage").innerText =
+                "Thank you! Your message has been submitted successfully.";
+
+            document.getElementById("successMessage").style.color = "green";
+
+            this.reset();
+
+        });
+
+        // Add Cart Button Events
+        document.querySelectorAll(".add-cart").forEach(button => {
+
+            button.addEventListener("click", function() {
+
+                const index = Number(this.dataset.index);
+
+                addToCart(index);
+
+            });
+
+        });
+
+        // Initial Cart Display
+        updateCart();
+
+    </script>
+
+</body>
+</html>
+
+
